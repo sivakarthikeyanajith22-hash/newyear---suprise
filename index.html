@@ -1,20 +1,87 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Little Surprise for You</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaveenAji · Our Little Universe</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#fff4fb;font-family:Georgia,serif;background:radial-gradient(circle at 15% 15%,#45245f,transparent 35%),radial-gradient(circle at 85% 60%,#63264f,transparent 30%),#100d24}
-nav{position:sticky;top:0;background:#100d24e8;padding:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:2}nav a{color:#ffe1f0;text-decoration:none;font:12px Arial;padding:9px 11px;border:1px solid #ffffff38;border-radius:22px}
-section{min-height:85vh;padding:65px 18px;display:grid;place-items:center;text-align:center}.card{width:min(760px,100%);padding:clamp(24px,5vw,52px);border:1px solid #ffffff38;border-radius:28px;background:#ffffff10;box-shadow:0 20px 70px #0005}
-small{letter-spacing:4px;color:#d7bdff;font:12px Arial}h1{font-size:clamp(42px,9vw,82px);line-height:1.05;color:#ffe0ef;margin:20px 0}h2{font-size:clamp(30px,6vw,50px);color:#ffe0ef}p{font-size:19px;line-height:1.65;color:#f6e9f4}
-button,.btn{display:inline-block;margin:8px;padding:13px 22px;border:0;border-radius:25px;background:linear-gradient(110deg,#ff91b9,#c1a5ff);color:#27122f;font-weight:bold;text-decoration:none;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.tile{background:#ffffff12;border:1px solid #ffffff30;border-radius:18px;padding:18px}.tile h3{color:#ffd4e8}.reveal{display:none}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.photos img{width:100%;height:190px;object-fit:cover;border-radius:15px}.heart{font-size:40px}
-</style></head><body>
-<nav><a href="#home">HOME</a><a href="#letter">LETTER</a><a href="#memories">MEMORIES</a><a href="#promises">PROMISES</a><a href="#wishes">WISHES</a><a href="#final">FINAL</a></nav>
-<section id="home"><div class="card"><small>A LITTLE SOMETHING MADE JUST FOR YOU</small><div class="heart">♡</div><h1>Happy New Year<br>2027</h1><p>To <b>Someone Special</b> — may this year bring you beautiful moments, happiness and everything your heart is hoping for.</p><a class="btn" href="#letter">Open your surprise ✨</a></div></section>
-<section id="letter"><div class="card"><small>PAGE 02 · FROM MY HEART</small><h2>A little letter for you 💌</h2><p>As we step into a brand-new year, I just want you to know how special you are. Thank you for being part of my days, my smiles and my memories.</p><p>I hope 2027 gives you countless reasons to smile. Whatever this year brings, may we keep finding beautiful little moments along the way.</p><p>With lots of love,<br><b>Someone who cares</b></p></div></section>
-<section id="memories"><div class="card"><small>PAGE 03 · LITTLE MOMENTS, FOREVER</small><h2>Our memories 📸</h2><p>Select photos from your device to preview them here.</p><input id="upload" type="file" accept="image/*" multiple><div class="photos" id="photos"></div></div></section>
-<section id="promises"><div class="card"><small>PAGE 04 · A FRESH CHAPTER</small><h2>Little promises for 2027</h2><div class="grid"><div class="tile"><h3>♡ More smiles</h3><p>Make more happy memories.</p></div><div class="tile"><h3>♡ More patience</h3><p>Listen, understand and care.</p></div><div class="tile"><h3>♡ More adventures</h3><p>Try new things together.</p></div><div class="tile"><h3>♡ Always support</h3><p>Cheer for each other's dreams.</p></div></div></div></section>
-<section id="wishes"><div class="card"><small>PAGE 05 · TAP TO REVEAL</small><h2>Little wishes for you ✨</h2><p>Tap a gift to open your wish.</p><div class="grid"><div class="tile"><button onclick="showWish(0)">Wish 01 ⭐</button><p class="reveal" id="w0">May your days be full of peace and happiness.</p></div><div class="tile"><button onclick="showWish(1)">Wish 02 🌙</button><p class="reveal" id="w1">May your hard work turn into beautiful success.</p></div><div class="tile"><button onclick="showWish(2)">Wish 03 💗</button><p class="reveal" id="w2">May you always feel loved and appreciated.</p></div></div></div></section>
-<section id="final"><div class="card"><small>ONE LAST THING…</small><div class="heart">💖</div><h2>Here's to 2027!</h2><p>A new year, new memories and a thousand little reasons to smile. You deserve all the good things coming your way.</p><button onclick="document.getElementById('last').textContent='✨ May your 2027 be magical, beautiful and full of love! ✨'">Make a wish</button><p id="last"></p></div></section>
-<script>function showWish(n){let e=document.getElementById('w'+n);e.style.display=e.style.display==='block'?'none':'block'}document.getElementById('upload').addEventListener('change',e=>{let box=document.getElementById('photos');box.innerHTML='';[...e.target.files].forEach(f=>{let im=document.createElement('img');im.src=URL.createObjectURL(f);box.appendChild(im)})});</script>
-</body></html>
+:root{--night:#10162f;--blue:#829bdb;--lav:#c8b9ff;--pink:#f4c6ed;--white:#fbf8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--white);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 15% 15%,#344a83 0,transparent 38%),radial-gradient(ellipse at 85% 55%,#554274 0,transparent 38%),linear-gradient(145deg,#0c142d,#211b43 55%,#302044);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#c8d8ff 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,35px 48px;opacity:.32}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:12px;background:#10162fe8;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20}
+nav a{color:#f5eaff;text-decoration:none;font:11px Arial,sans-serif;letter-spacing:1px;padding:9px 11px;border:1px solid #ffffff35;border-radius:24px}
+section{min-height:88vh;padding:72px 18px;display:grid;place-items:center;text-align:center;scroll-margin-top:65px}
+.card{width:min(790px,100%);padding:clamp(24px,5vw,54px);border:1px solid #ffffff38;border-radius:28px;background:linear-gradient(145deg,#ffffff15,#ffffff08);box-shadow:0 22px 85px #05091d80;backdrop-filter:blur(9px)}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;color:#d6d1ff;text-transform:uppercase}
+h1{font-size:clamp(43px,9vw,84px);line-height:1.02;margin:20px 0;color:#f5eaff;text-shadow:0 0 28px #b4baff88}
+h2{font-size:clamp(31px,6vw,52px);margin:15px 0 22px;color:#f3eaff}
+p{font-size:clamp(17px,2.4vw,20px);line-height:1.7;color:#f3efff}
+button,.btn{display:inline-block;margin:9px;padding:13px 22px;border:0;border-radius:28px;background:linear-gradient(110deg,#a9c4ff,#d9b9ff,#f2c5e9);color:#202044;font:bold 14px Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px #0b0e2b66}
+.heart{font-size:42px;display:inline-block;animation:pulse 1.8s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:24px}
+.tile{padding:20px 15px;border-radius:18px;background:#ffffff12;border:1px solid #ffffff2e}
+.tile h3{color:#e5d9ff;font-size:21px}.tile p{font-size:16px}
+.hidden{display:none;padding:12px;background:#ffffff12;border-radius:12px}
+.envelope{font-size:70px;cursor:pointer;filter:drop-shadow(0 0 16px #c4baff)}
+.float{position:fixed;bottom:-30px;pointer-events:none;z-index:0;animation:rise linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+#musicStatus{font:12px Arial,sans-serif;color:#ddd5ff}
+footer{text-align:center;padding:32px;color:#c9c4e5;font:12px Arial,sans-serif}
+@media(max-width:520px){nav a{padding:8px;font-size:10px}section{min-height:80vh;padding:52px 13px}}
+</style>
+</head>
+<body>
+<nav><a href="#home">HOME</a><a href="#letter">LETTER</a><a href="#promises">PROMISES</a><a href="#wishes">WISHES</a><a href="#final">FINAL SURPRISE</a></nav>
+
+<section id="home"><div class="card">
+<div class="eyebrow">A little universe made for you</div><div class="heart">♡</div>
+<h1>Happy New Year<br>2027</h1>
+<p>For <strong>NaveenAji</strong> 💜</p>
+<p>One new year, a thousand little hopes, and a whole universe of moments waiting to become memories.</p>
+<a class="btn" href="#letter">Begin our little story ✨</a>
+<p><button id="musicButton" onclick="toggleMusic()">♫ Play soft music</button></p><div id="musicStatus">Soft instrumental melody · Tap to play</div>
+</div></section>
+
+<section id="letter"><div class="card">
+<div class="eyebrow">Chapter 01 · From the heart</div><h2>A little letter 💌</h2>
+<div class="envelope" onclick="document.getElementById('letterText').style.display='block'" title="Tap to open">💌</div>
+<p id="letterText" class="hidden">Dear NaveenAji,<br><br>As 2027 begins, I hope you never forget how precious you are. May this year bring gentle days after difficult ones, laughter that lasts, dreams that come true, and countless reasons to smile. Whatever the days may bring, may kindness, patience and love always find their way into our story.<br><br>Here's to every little moment still waiting for us. ♡</p>
+<p><small>Tap the envelope to open your letter.</small></p>
+</div></section>
+
+<section id="promises"><div class="card"><div class="eyebrow">Chapter 02 · A fresh beginning</div><h2>Our little promises ✨</h2>
+<div class="grid">
+<div class="tile"><h3>♡ Choose kindness</h3><p>Speak gently, listen closely and understand each other.</p></div>
+<div class="tile"><h3>♡ Keep smiling</h3><p>Find joy in the small, ordinary moments.</p></div>
+<div class="tile"><h3>♡ Grow together</h3><p>Support each other's dreams and celebrate every step.</p></div>
+<div class="tile"><h3>♡ Make memories</h3><p>Collect little adventures and stories to remember.</p></div>
+</div></div></section>
+
+<section id="wishes"><div class="card"><div class="eyebrow">Chapter 03 · Wishes written in starlight</div><h2>Open a little wish 🌙</h2><p>Tap each star to reveal a wish for 2027.</p>
+<div class="grid">
+<div class="tile"><button onclick="reveal(0)">Wish one ⭐</button><p id="wish0" class="hidden">May peace find you in every season.</p></div>
+<div class="tile"><button onclick="reveal(1)">Wish two ✨</button><p id="wish1" class="hidden">May your efforts bloom into success.</p></div>
+<div class="tile"><button onclick="reveal(2)">Wish three 💜</button><p id="wish2" class="hidden">May you always feel appreciated, safe and loved.</p></div>
+</div></div></section>
+
+<section id="final"><div class="card"><div class="eyebrow">One last little surprise</div><div class="heart">💜</div><h2>To NaveenAji, with love</h2>
+<p>May 2027 be soft like lavender skies, bright like distant stars, and beautiful in all the ways that matter.</p>
+<button onclick="finalWish()">Make a wish together ✨</button><p id="finalMessage" aria-live="polite"></p>
+<p style="font-size:28px">☾ ⋆｡𖦹 °✩ ♡</p>
+</div></section>
+<footer>Made with love · NaveenAji · 2027</footer>
+<script>
+function reveal(n){let e=document.getElementById('wish'+n);e.style.display=e.style.display==='block'?'none':'block'}
+function finalWish(){document.getElementById('finalMessage').textContent='May every new beginning bring us closer to happiness. Happy 2027! ♡'}
+let audioCtx=null,oscillators=[],musicOn=false,melodyTimer=null;
+function toggleMusic(){
+ const btn=document.getElementById('musicButton'),status=document.getElementById('musicStatus');
+ if(musicOn){if(audioCtx)audioCtx.suspend();musicOn=false;btn.textContent='♫ Play soft music';status.textContent='Music paused';return}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='Audio is not supported in this browser.';return}
+ if(!audioCtx)audioCtx=new AC();audioCtx.resume();musicOn=true;btn.textContent='Ⅱ Pause music';status.textContent='Soft original piano-like melody playing';
+ const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,261.63,329.63,392,523.25];
+ let i=0;clearInterval(melodyTimer);melodyTimer=setInterval(()=>{if(!musicOn)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[i%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.055,audioCtx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.8);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.85);i++},650);
+}
+setInterval(()=>{let s=document.createElement('span');s.className='float';s.textContent=['♡','✦','✧','🦋'][Math.floor(Math.random()*4)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*20)+'px';s.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),14500)},900);
+</script></body></html>
